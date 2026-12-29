@@ -2,7 +2,7 @@ grammar MES;
 
 start: lines EOF;
 lines: line*;
-line: reference SPACE (text | empty) NEWLINE;
+line: reference TAB (text | empty) NEWLINE;
 
 reference: book chapter verse;
 book: DIGIT DIGIT;
@@ -33,6 +33,7 @@ edit: OPEN words? CLOSED;
 
 NEWLINE: '\r'? '\n';
 SPACE: ' ';
+TAB: '\t';
 DIGIT: [0-9];
 
 VERSE_MARKER: '⋄';

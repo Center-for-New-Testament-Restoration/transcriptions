@@ -16,10 +16,10 @@ public class MESParser extends Parser {
 	protected static final PredictionContextCache _sharedContextCache =
 		new PredictionContextCache();
 	public static final int
-		NEWLINE=1, SPACE=2, DIGIT=3, VERSE_MARKER=4, BREAK_PAGE=5, BREAK_COLUMN=6, 
-		BREAK_LINE=7, REMNANT_LINE=8, REMNANT_VERSE=9, POSITIVE=10, NEGATIVE=11, 
-		SUPPLIED=12, NOMINA_SACRA=13, NUMERIC_VALUE=14, DAMAGED=15, MISSING=16, 
-		LETTER=17, ORIGINAL=18, CORRECTOR=19, OPEN=20, CLOSED=21;
+		NEWLINE=1, SPACE=2, TAB=3, DIGIT=4, VERSE_MARKER=5, BREAK_PAGE=6, BREAK_COLUMN=7, 
+		BREAK_LINE=8, REMNANT_LINE=9, REMNANT_VERSE=10, POSITIVE=11, NEGATIVE=12, 
+		SUPPLIED=13, NOMINA_SACRA=14, NUMERIC_VALUE=15, DAMAGED=16, MISSING=17, 
+		LETTER=18, ORIGINAL=19, CORRECTOR=20, OPEN=21, CLOSED=22;
 	public static final int
 		RULE_start = 0, RULE_lines = 1, RULE_line = 2, RULE_reference = 3, RULE_book = 4, 
 		RULE_chapter = 5, RULE_verse = 6, RULE_text = 7, RULE_segment = 8, RULE_empty = 9, 
@@ -39,18 +39,18 @@ public class MESParser extends Parser {
 
 	private static String[] makeLiteralNames() {
 		return new String[] {
-			null, null, "' '", null, "'\\u22C4'", "'\\'", "'|'", "'/'", "'&'", "'*'", 
-			"'+'", "'-'", "'~'", "'='", "'$'", "'%'", "'^'", null, "'x'", null, "'{'", 
-			"'}'"
+			null, null, "' '", "'\\t'", null, "'\\u22C4'", "'\\'", "'|'", "'/'", 
+			"'&'", "'*'", "'+'", "'-'", "'~'", "'='", "'$'", "'%'", "'^'", null, 
+			"'x'", null, "'{'", "'}'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
 	private static String[] makeSymbolicNames() {
 		return new String[] {
-			null, "NEWLINE", "SPACE", "DIGIT", "VERSE_MARKER", "BREAK_PAGE", "BREAK_COLUMN", 
-			"BREAK_LINE", "REMNANT_LINE", "REMNANT_VERSE", "POSITIVE", "NEGATIVE", 
-			"SUPPLIED", "NOMINA_SACRA", "NUMERIC_VALUE", "DAMAGED", "MISSING", "LETTER", 
-			"ORIGINAL", "CORRECTOR", "OPEN", "CLOSED"
+			null, "NEWLINE", "SPACE", "TAB", "DIGIT", "VERSE_MARKER", "BREAK_PAGE", 
+			"BREAK_COLUMN", "BREAK_LINE", "REMNANT_LINE", "REMNANT_VERSE", "POSITIVE", 
+			"NEGATIVE", "SUPPLIED", "NOMINA_SACRA", "NUMERIC_VALUE", "DAMAGED", "MISSING", 
+			"LETTER", "ORIGINAL", "CORRECTOR", "OPEN", "CLOSED"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -208,7 +208,7 @@ public class MESParser extends Parser {
 		public ReferenceContext reference() {
 			return getRuleContext(ReferenceContext.class,0);
 		}
-		public TerminalNode SPACE() { return getToken(MESParser.SPACE, 0); }
+		public TerminalNode TAB() { return getToken(MESParser.TAB, 0); }
 		public TerminalNode NEWLINE() { return getToken(MESParser.NEWLINE, 0); }
 		public TextContext text() {
 			return getRuleContext(TextContext.class,0);
@@ -239,7 +239,7 @@ public class MESParser extends Parser {
 			setState(55);
 			reference();
 			setState(56);
-			match(SPACE);
+			match(TAB);
 			setState(59);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,1,_ctx) ) {
@@ -1051,7 +1051,7 @@ public class MESParser extends Parser {
 			setState(144);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 224L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 448L) != 0)) {
 				{
 				{
 				setState(141);
@@ -1164,7 +1164,7 @@ public class MESParser extends Parser {
 			{
 			setState(153);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 224L) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 448L) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -1489,7 +1489,7 @@ public class MESParser extends Parser {
 			setState(190);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 163824L) != 0)) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 327648L) != 0)) {
 				{
 				setState(189);
 				words();
@@ -1512,7 +1512,7 @@ public class MESParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001\u0015\u00c3\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001"+
+		"\u0004\u0001\u0016\u00c3\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001"+
 		"\u0002\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004"+
 		"\u0002\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007"+
 		"\u0002\b\u0007\b\u0002\t\u0007\t\u0002\n\u0007\n\u0002\u000b\u0007\u000b"+
@@ -1544,8 +1544,8 @@ public class MESParser extends Parser {
 		"\u0001\u0016\u0001\u0016\u0003\u0016\u00bf\b\u0016\u0001\u0016\u0001\u0016"+
 		"\u0001\u0016\u0000\u0000\u0017\u0000\u0002\u0004\u0006\b\n\f\u000e\u0010"+
 		"\u0012\u0014\u0016\u0018\u001a\u001c\u001e \"$&(*,\u0000\u0004\u0001\u0000"+
-		"\u000f\u0010\u0001\u0000\u0005\u0007\u0001\u0000\r\u000e\u0001\u0000\n"+
-		"\u000b\u00c3\u0000.\u0001\u0000\u0000\u0000\u00024\u0001\u0000\u0000\u0000"+
+		"\u0010\u0011\u0001\u0000\u0006\b\u0001\u0000\u000e\u000f\u0001\u0000\u000b"+
+		"\f\u00c3\u0000.\u0001\u0000\u0000\u0000\u00024\u0001\u0000\u0000\u0000"+
 		"\u00047\u0001\u0000\u0000\u0000\u0006?\u0001\u0000\u0000\u0000\bC\u0001"+
 		"\u0000\u0000\u0000\nF\u0001\u0000\u0000\u0000\fJ\u0001\u0000\u0000\u0000"+
 		"\u000eN\u0001\u0000\u0000\u0000\u0010X\u0001\u0000\u0000\u0000\u0012Z"+
@@ -1559,21 +1559,21 @@ public class MESParser extends Parser {
 		"\u0000\u000013\u0003\u0004\u0002\u000021\u0001\u0000\u0000\u000036\u0001"+
 		"\u0000\u0000\u000042\u0001\u0000\u0000\u000045\u0001\u0000\u0000\u0000"+
 		"5\u0003\u0001\u0000\u0000\u000064\u0001\u0000\u0000\u000078\u0003\u0006"+
-		"\u0003\u00008;\u0005\u0002\u0000\u00009<\u0003\u000e\u0007\u0000:<\u0003"+
+		"\u0003\u00008;\u0005\u0003\u0000\u00009<\u0003\u000e\u0007\u0000:<\u0003"+
 		"\u0012\t\u0000;9\u0001\u0000\u0000\u0000;:\u0001\u0000\u0000\u0000<=\u0001"+
 		"\u0000\u0000\u0000=>\u0005\u0001\u0000\u0000>\u0005\u0001\u0000\u0000"+
 		"\u0000?@\u0003\b\u0004\u0000@A\u0003\n\u0005\u0000AB\u0003\f\u0006\u0000"+
-		"B\u0007\u0001\u0000\u0000\u0000CD\u0005\u0003\u0000\u0000DE\u0005\u0003"+
-		"\u0000\u0000E\t\u0001\u0000\u0000\u0000FG\u0005\u0003\u0000\u0000GH\u0005"+
-		"\u0003\u0000\u0000HI\u0005\u0003\u0000\u0000I\u000b\u0001\u0000\u0000"+
-		"\u0000JK\u0005\u0003\u0000\u0000KL\u0005\u0003\u0000\u0000LM\u0005\u0003"+
+		"B\u0007\u0001\u0000\u0000\u0000CD\u0005\u0004\u0000\u0000DE\u0005\u0004"+
+		"\u0000\u0000E\t\u0001\u0000\u0000\u0000FG\u0005\u0004\u0000\u0000GH\u0005"+
+		"\u0004\u0000\u0000HI\u0005\u0004\u0000\u0000I\u000b\u0001\u0000\u0000"+
+		"\u0000JK\u0005\u0004\u0000\u0000KL\u0005\u0004\u0000\u0000LM\u0005\u0004"+
 		"\u0000\u0000M\r\u0001\u0000\u0000\u0000NS\u0003\u0010\b\u0000OP\u0005"+
 		"\u0002\u0000\u0000PR\u0003\u0010\b\u0000QO\u0001\u0000\u0000\u0000RU\u0001"+
 		"\u0000\u0000\u0000SQ\u0001\u0000\u0000\u0000ST\u0001\u0000\u0000\u0000"+
 		"T\u000f\u0001\u0000\u0000\u0000US\u0001\u0000\u0000\u0000VY\u0003\u0016"+
 		"\u000b\u0000WY\u0003*\u0015\u0000XV\u0001\u0000\u0000\u0000XW\u0001\u0000"+
 		"\u0000\u0000Y\u0011\u0001\u0000\u0000\u0000Z\\\u0003(\u0014\u0000[]\u0005"+
-		"\f\u0000\u0000\\[\u0001\u0000\u0000\u0000\\]\u0001\u0000\u0000\u0000]"+
+		"\r\u0000\u0000\\[\u0001\u0000\u0000\u0000\\]\u0001\u0000\u0000\u0000]"+
 		"\u0013\u0001\u0000\u0000\u0000^c\u0003\u0016\u000b\u0000_`\u0005\u0002"+
 		"\u0000\u0000`b\u0003\u0016\u000b\u0000a_\u0001\u0000\u0000\u0000be\u0001"+
 		"\u0000\u0000\u0000ca\u0001\u0000\u0000\u0000cd\u0001\u0000\u0000\u0000"+
@@ -1581,7 +1581,7 @@ public class MESParser extends Parser {
 		"\u000e\u0000gi\u0003$\u0012\u0000hj\u0003\u0018\f\u0000ih\u0001\u0000"+
 		"\u0000\u0000jk\u0001\u0000\u0000\u0000ki\u0001\u0000\u0000\u0000kl\u0001"+
 		"\u0000\u0000\u0000lm\u0001\u0000\u0000\u0000mn\u0003\u001e\u000f\u0000"+
-		"n\u0017\u0001\u0000\u0000\u0000oq\u0005\u0011\u0000\u0000pr\u0003\u001a"+
+		"n\u0017\u0001\u0000\u0000\u0000oq\u0005\u0012\u0000\u0000pr\u0003\u001a"+
 		"\r\u0000qp\u0001\u0000\u0000\u0000qr\u0001\u0000\u0000\u0000ru\u0001\u0000"+
 		"\u0000\u0000su\u0003\"\u0011\u0000to\u0001\u0000\u0000\u0000ts\u0001\u0000"+
 		"\u0000\u0000u\u0019\u0001\u0000\u0000\u0000vw\u0007\u0000\u0000\u0000"+
@@ -1589,44 +1589,44 @@ public class MESParser extends Parser {
 		"\u0000yz\u0001\u0000\u0000\u0000z~\u0001\u0000\u0000\u0000{}\u0003\"\u0011"+
 		"\u0000|{\u0001\u0000\u0000\u0000}\u0080\u0001\u0000\u0000\u0000~|\u0001"+
 		"\u0000\u0000\u0000~\u007f\u0001\u0000\u0000\u0000\u007f\u0082\u0001\u0000"+
-		"\u0000\u0000\u0080~\u0001\u0000\u0000\u0000\u0081\u0083\u0005\b\u0000"+
+		"\u0000\u0000\u0080~\u0001\u0000\u0000\u0000\u0081\u0083\u0005\t\u0000"+
 		"\u0000\u0082\u0081\u0001\u0000\u0000\u0000\u0082\u0083\u0001\u0000\u0000"+
-		"\u0000\u0083\u0085\u0001\u0000\u0000\u0000\u0084\u0086\u0005\t\u0000\u0000"+
+		"\u0000\u0083\u0085\u0001\u0000\u0000\u0000\u0084\u0086\u0005\n\u0000\u0000"+
 		"\u0085\u0084\u0001\u0000\u0000\u0000\u0085\u0086\u0001\u0000\u0000\u0000"+
-		"\u0086\u001d\u0001\u0000\u0000\u0000\u0087\u0089\u0005\t\u0000\u0000\u0088"+
+		"\u0086\u001d\u0001\u0000\u0000\u0000\u0087\u0089\u0005\n\u0000\u0000\u0088"+
 		"\u0087\u0001\u0000\u0000\u0000\u0088\u0089\u0001\u0000\u0000\u0000\u0089"+
-		"\u008b\u0001\u0000\u0000\u0000\u008a\u008c\u0005\b\u0000\u0000\u008b\u008a"+
+		"\u008b\u0001\u0000\u0000\u0000\u008a\u008c\u0005\t\u0000\u0000\u008b\u008a"+
 		"\u0001\u0000\u0000\u0000\u008b\u008c\u0001\u0000\u0000\u0000\u008c\u0090"+
 		"\u0001\u0000\u0000\u0000\u008d\u008f\u0003\"\u0011\u0000\u008e\u008d\u0001"+
 		"\u0000\u0000\u0000\u008f\u0092\u0001\u0000\u0000\u0000\u0090\u008e\u0001"+
 		"\u0000\u0000\u0000\u0090\u0091\u0001\u0000\u0000\u0000\u0091\u001f\u0001"+
 		"\u0000\u0000\u0000\u0092\u0090\u0001\u0000\u0000\u0000\u0093\u0095\u0005"+
-		"\u0004\u0000\u0000\u0094\u0096\u0005\u0003\u0000\u0000\u0095\u0094\u0001"+
+		"\u0005\u0000\u0000\u0094\u0096\u0005\u0004\u0000\u0000\u0095\u0094\u0001"+
 		"\u0000\u0000\u0000\u0096\u0097\u0001\u0000\u0000\u0000\u0097\u0095\u0001"+
 		"\u0000\u0000\u0000\u0097\u0098\u0001\u0000\u0000\u0000\u0098!\u0001\u0000"+
-		"\u0000\u0000\u0099\u009d\u0007\u0001\u0000\u0000\u009a\u009c\u0005\u0003"+
+		"\u0000\u0000\u0099\u009d\u0007\u0001\u0000\u0000\u009a\u009c\u0005\u0004"+
 		"\u0000\u0000\u009b\u009a\u0001\u0000\u0000\u0000\u009c\u009f\u0001\u0000"+
 		"\u0000\u0000\u009d\u009b\u0001\u0000\u0000\u0000\u009d\u009e\u0001\u0000"+
 		"\u0000\u0000\u009e#\u0001\u0000\u0000\u0000\u009f\u009d\u0001\u0000\u0000"+
 		"\u0000\u00a0\u00a2\u0003(\u0014\u0000\u00a1\u00a0\u0001\u0000\u0000\u0000"+
 		"\u00a1\u00a2\u0001\u0000\u0000\u0000\u00a2\u00a4\u0001\u0000\u0000\u0000"+
-		"\u00a3\u00a5\u0005\f\u0000\u0000\u00a4\u00a3\u0001\u0000\u0000\u0000\u00a4"+
+		"\u00a3\u00a5\u0005\r\u0000\u0000\u00a4\u00a3\u0001\u0000\u0000\u0000\u00a4"+
 		"\u00a5\u0001\u0000\u0000\u0000\u00a5\u00a7\u0001\u0000\u0000\u0000\u00a6"+
 		"\u00a8\u0003&\u0013\u0000\u00a7\u00a6\u0001\u0000\u0000\u0000\u00a7\u00a8"+
 		"\u0001\u0000\u0000\u0000\u00a8%\u0001\u0000\u0000\u0000\u00a9\u00aa\u0007"+
 		"\u0002\u0000\u0000\u00aa\'\u0001\u0000\u0000\u0000\u00ab\u00ac\u0007\u0003"+
-		"\u0000\u0000\u00ac)\u0001\u0000\u0000\u0000\u00ad\u00ae\u0005\u0012\u0000"+
+		"\u0000\u0000\u00ac)\u0001\u0000\u0000\u0000\u00ad\u00ae\u0005\u0013\u0000"+
 		"\u0000\u00ae\u00af\u0003,\u0016\u0000\u00af\u00b0\u0005\u0002\u0000\u0000"+
 		"\u00b0\u00b2\u0001\u0000\u0000\u0000\u00b1\u00ad\u0001\u0000\u0000\u0000"+
 		"\u00b1\u00b2\u0001\u0000\u0000\u0000\u00b2\u00b3\u0001\u0000\u0000\u0000"+
 		"\u00b3\u00b9\u0003,\u0016\u0000\u00b4\u00b5\u0005\u0002\u0000\u0000\u00b5"+
-		"\u00b6\u0005\u0013\u0000\u0000\u00b6\u00b8\u0003,\u0016\u0000\u00b7\u00b4"+
+		"\u00b6\u0005\u0014\u0000\u0000\u00b6\u00b8\u0003,\u0016\u0000\u00b7\u00b4"+
 		"\u0001\u0000\u0000\u0000\u00b8\u00bb\u0001\u0000\u0000\u0000\u00b9\u00b7"+
 		"\u0001\u0000\u0000\u0000\u00b9\u00ba\u0001\u0000\u0000\u0000\u00ba+\u0001"+
 		"\u0000\u0000\u0000\u00bb\u00b9\u0001\u0000\u0000\u0000\u00bc\u00be\u0005"+
-		"\u0014\u0000\u0000\u00bd\u00bf\u0003\u0014\n\u0000\u00be\u00bd\u0001\u0000"+
+		"\u0015\u0000\u0000\u00bd\u00bf\u0003\u0014\n\u0000\u00be\u00bd\u0001\u0000"+
 		"\u0000\u0000\u00be\u00bf\u0001\u0000\u0000\u0000\u00bf\u00c0\u0001\u0000"+
-		"\u0000\u0000\u00c0\u00c1\u0005\u0015\u0000\u0000\u00c1-\u0001\u0000\u0000"+
+		"\u0000\u0000\u00c0\u00c1\u0005\u0016\u0000\u0000\u00c1-\u0001\u0000\u0000"+
 		"\u0000\u00184;SX\\ckqty~\u0082\u0085\u0088\u008b\u0090\u0097\u009d\u00a1"+
 		"\u00a4\u00a7\u00b1\u00b9\u00be";
 	public static final ATN _ATN =
