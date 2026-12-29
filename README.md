@@ -25,7 +25,8 @@ Glyph Purpose                     UTF-8  Character Description
 
   {   begin edited text           7B     left curly bracket 
   }   end edited text             7D     right curly bracket
-  x   original scribe uncorrected 78     Latin small letter X
+  0   original scribe uncorrected 30     digit zero
+  1   original scribe corrected   31     digit one
   a   second scribe correction    61     Latin small letter A 
   b   third scribe correction     62     Latin small letter B 
 

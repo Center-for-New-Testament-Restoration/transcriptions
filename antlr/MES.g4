@@ -26,7 +26,7 @@ wordAttribute: vid? SUPPLIED? abbreviation?;
 abbreviation: NOMINA_SACRA | NUMERIC_VALUE;
 vid: POSITIVE | NEGATIVE;
 
-correction: (ORIGINAL edit SPACE)? edit (SPACE CORRECTOR edit)*;
+correction: (DIGIT edit SPACE)? DIGIT edit (SPACE CORRECTOR edit)*;
 edit: OPEN words? CLOSED;
 
 // characters used
@@ -61,7 +61,6 @@ LETTER: [\u03b1-\u03c9]  // Greek letter
   | '\u0375'  // LOWER NUMERAL SIGN
   | '\ufffd'; // REPLACEMENT (unknown character)
 
-ORIGINAL: 'x';
 CORRECTOR: [a-c];
 OPEN: '{';
 CLOSED: '}';
