@@ -43,7 +43,7 @@ For more information on how these codes are applied, see the <a href=https://gre
 
 # License
 
-## Creative Commons Attribution 4.0 International (CC BY-SA 4.0)
+## Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
 
 [![CC BY-SA image](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](http://creativecommons.org/licenses/by-sa/4.0/)
 

@@ -10,7 +10,7 @@ chapter: DIGIT DIGIT DIGIT;
 verse: DIGIT DIGIT DIGIT;
 
 text: segment (SPACE segment)*;
-segment: words | correction;
+segment: word | correction;
 empty: vid SUPPLIED?;
 
 words: word (SPACE word)*;
