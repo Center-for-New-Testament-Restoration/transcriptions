@@ -26,7 +26,7 @@ wordAttribute: vid? SUPPLIED? abbreviation?;
 abbreviation: NOMINA_SACRA | NUMERIC_VALUE;
 vid: POSITIVE | NEGATIVE;
 
-correction: (DIGIT edit SPACE)? DIGIT edit (SPACE CORRECTOR edit)*;
+correction: DIGIT edit (SPACE DIGIT edit)* (SPACE CORRECTOR edit)*;
 edit: OPEN words? CLOSED;
 
 // characters used
